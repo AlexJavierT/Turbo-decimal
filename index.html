@@ -27,7 +27,9 @@ input[type=text]:focus{box-shadow:0 0 18px var(--cy)}
 .btn.or{background:linear-gradient(90deg,var(--or),#ffc400);box-shadow:0 0 26px rgba(255,123,0,.7)}
 .btn.ghost{background:rgba(0,0,0,.45);color:#fff;border:2px solid rgba(255,255,255,.5);box-shadow:none}
 .btn.red{background:linear-gradient(90deg,#e6264a,#ff6b6b);color:#fff;box-shadow:0 0 22px rgba(230,38,74,.6)}
-/* ---------- inicio ---------- */
+
+/* ---------- INICIO ---------- */
+
 .hero{text-align:center;max-width:720px}
 .hero h1{font-size:clamp(2.4rem,9vw,5rem)}
 .lead{font-size:clamp(1rem,2.6vw,1.2rem);color:#d6e3ff;font-weight:700}
@@ -44,7 +46,9 @@ input[type=text]:focus{box-shadow:0 0 18px var(--cy)}
 .card:nth-child(2) .cg{background:linear-gradient(90deg,var(--or),#ffc400)}
 .foot{color:#b9c6ff;font-weight:700;font-size:.95rem;text-align:center}
 @keyframes drive{50%{transform:translateX(9px)}}
-/* ---------- elegir carro ---------- */
+
+/* ---------- ELEGIR CARRO ---------- */
+
 .stage{position:relative;height:190px;width:100%;margin-top:6px;perspective:1000px;background:radial-gradient(ellipse at 50% 80%,rgba(0,242,254,.28),transparent 62%)}
 .turn{position:absolute;left:0;right:0;top:20px;animation:sw 5s ease-in-out infinite;transform-style:preserve-3d}
 .turn svg{width:340px;max-width:92%;display:block;margin:auto;filter:drop-shadow(0 10px 12px rgba(0,0,0,.6))}
@@ -61,7 +65,9 @@ input[type=text]:focus{box-shadow:0 0 18px var(--cy)}
 .sw button.on{border-color:#fff;transform:scale(1.25)}
 .back{position:absolute;left:16px;top:14px;margin:0;padding:8px 16px;font-size:.85rem}
 .setup-p{position:relative}
-/* ---------- juego ---------- */
+
+/* ---------- JUEGO ---------- */
+
 #game{justify-content:space-between;max-width:1000px;margin:auto}
 .hud{display:flex;gap:10px;width:100%;flex-wrap:wrap;padding-right:64px}
 .hud .panel{flex:1;min-width:110px;padding:8px 12px;text-align:center;border-radius:16px}
@@ -75,7 +81,9 @@ input[type=text]:focus{box-shadow:0 0 18px var(--cy)}
 .big em{font-style:normal;color:var(--or)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .opt{font-size:clamp(1.4rem,5vw,2.2rem);font-weight:900;padding:16px 8px;border-radius:18px;border:2.5px solid var(--cy);background:linear-gradient(160deg,rgba(0,242,254,.22),rgba(255,123,0,.22));color:#fff;cursor:pointer;animation:fl 3s ease-in-out infinite;transition:transform .15s,box-shadow .15s;box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 18px rgba(0,242,254,.4)}
-.opt:nth-child(2){animation-delay:-.7s}.opt:nth-child(3){animation-delay:-1.4s}.opt:nth-child(4){animation-delay:-2.1s}
+.opt:nth-child(2){animation-delay:-.7s}
+.opt:nth-child(3){animation-delay:-1.4s}
+.opt:nth-child(4){animation-delay:-2.1s}
 .opt:hover:not(:disabled){transform:scale(1.06);border-color:var(--or);box-shadow:0 6px 0 rgba(0,0,0,.4),0 0 32px var(--or)}
 .opt.ok{background:#12d96b;border-color:#fff;animation:none;box-shadow:0 0 36px #12d96b}
 .opt.no{background:#e6264a;border-color:#fff;animation:shake .4s}
@@ -83,21 +91,80 @@ input[type=text]:focus{box-shadow:0 0 18px var(--cy)}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 #toast{height:32px;font:900 1.15rem Orbitron;color:#7cff4d;text-shadow:0 0 12px #7cff4d;margin-top:8px}
-/* pista */
-#track{width:100%;padding:8px 12px}
-.lane{position:relative;height:62px;border-bottom:3px dashed rgba(255,255,255,.3);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.35));transition:.3s}
-.lane:last-child{border-bottom:0}
-.lane.act{box-shadow:inset 0 0 0 2px var(--cy),0 0 14px rgba(0,242,254,.5)}
-.fin{position:absolute;right:0;top:0;bottom:0;width:26px;background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/13px 13px}
-.car{position:absolute;top:3px;width:150px;left:calc((100% - 190px)*var(--p)/100);transition:left 1.1s cubic-bezier(.2,.8,.2,1)}
-.car svg{width:100%;display:block;overflow:visible}
-.tag{position:absolute;left:8px;top:2px;font:800 .7rem Orbitron;opacity:.9;z-index:2;text-shadow:0 0 6px #000}
+
+/* ---------- PISTA CON CARROS GRANDES ---------- */
+
+#track{
+    width:100%;
+    padding:8px 12px;
+    overflow:hidden;
+}
+
+.lane{
+    --car-width:300px;
+    position:relative;
+    height:110px;
+    border-bottom:3px dashed rgba(255,255,255,.3);
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.35));
+    transition:.3s;
+}
+
+.lane:last-child{
+    border-bottom:0;
+}
+
+.lane.act{
+    box-shadow:inset 0 0 0 2px var(--cy),0 0 14px rgba(0,242,254,.5);
+}
+
+.fin{
+    position:absolute;
+    right:0;
+    top:0;
+    bottom:0;
+    width:26px;
+    z-index:3;
+    background:repeating-conic-gradient(#fff 0 25%,#111 0 50%) 0 0/13px 13px;
+}
+
+.car{
+    position:absolute;
+    bottom:0;
+    width:var(--car-width);
+    left:calc((100% - var(--car-width) - 26px)*var(--p)/100);
+    transition:left 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+.car svg{
+    width:100%;
+    height:auto;
+    display:block;
+    overflow:visible;
+}
+
+.tag{
+    position:absolute;
+    left:8px;
+    top:3px;
+    font:800 .8rem Orbitron;
+    opacity:.9;
+    z-index:2;
+    text-shadow:0 0 6px #000;
+}
+
+#track:has(.lane:nth-child(3)) .lane{
+    --car-width:260px;
+    height:94px;
+}
+
 .wheel{transform-box:fill-box;transform-origin:center;animation:spin .9s linear infinite}
 .turbo .wheel{animation-duration:.12s}
 .flame{opacity:0}
 .turbo .flame{opacity:1;animation:fi .1s infinite alternate}
 @keyframes fi{to{opacity:.6;transform:translateX(-8px)}}
-/* flotantes */
+
+/* ---------- BOTONES FLOTANTES ---------- */
+
 .fabs{position:fixed;right:14px;top:14px;display:flex;flex-direction:column;gap:12px;z-index:20}
 .fab{width:54px;height:54px;border-radius:50%;border:2px solid var(--cy);background:var(--bg);color:#fff;font-size:1.5rem;cursor:pointer;box-shadow:0 0 18px rgba(0,242,254,.6);animation:fl 3.4s ease-in-out infinite;backdrop-filter:blur(6px)}
 .fab#fPause{border-color:var(--or);box-shadow:0 0 18px rgba(255,123,0,.7);animation-delay:-1s}
@@ -122,103 +189,200 @@ input[type=text]:focus{box-shadow:0 0 18px var(--cy)}
 .stars{font-size:1.7rem;letter-spacing:4px}
 .pb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:40}
-@media (prefers-reduced-motion:reduce){.opt,.fab,.medal,.turn,.plat,.ico svg{animation:none}}
-@media(max-width:760px){.cards{grid-template-columns:1fr}.ico{height:130px}.ico svg{width:150px}}
-@media(max-width:560px){.car{width:110px}.lane{height:50px}.fabs{top:auto;bottom:14px;flex-direction:row}.fab{width:46px;height:46px}.hud{padding-right:0}}
+
+@media (prefers-reduced-motion:reduce){
+    .opt,.fab,.medal,.turn,.plat,.ico svg{animation:none}
+}
+
+@media(max-width:760px){
+    .cards{grid-template-columns:1fr}
+    .ico{height:130px}
+    .ico svg{width:150px}
+    .lane{--car-width:230px;height:87px}
+    #track:has(.lane:nth-child(3)) .lane{
+        --car-width:200px;
+        height:77px;
+    }
+}
+
+@media(max-width:560px){
+    .lane{--car-width:170px;height:68px}
+    #track:has(.lane:nth-child(3)) .lane{
+        --car-width:150px;
+        height:61px;
+    }
+    .fabs{top:auto;bottom:14px;flex-direction:row}
+    .fab{width:46px;height:46px}
+    .hud{padding-right:0}
+}
 </style>
 </head>
 <body>
+
 <video id="bg" src="carros.mp4" autoplay loop muted playsinline></video>
 <div class="shade"></div>
 <canvas id="conf"></canvas>
 
-<!-- gradientes compartidos para los carros -->
-<svg width="0" height="0" style="position:absolute"><defs>
-<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9ddff"/><stop offset=".45" stop-color="#1d3c66"/><stop offset="1" stop-color="#060a14"/></linearGradient>
-<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#aab4c4"/><stop offset="1" stop-color="#555e6e"/></linearGradient>
-<filter id="gl" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
-</defs></svg>
+<!-- Gradientes compartidos para los carros -->
+
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#fff" stop-opacity=".65"/>
+<stop offset=".35" stop-color="#fff" stop-opacity=".08"/>
+<stop offset=".55" stop-color="#000" stop-opacity="0"/>
+<stop offset="1" stop-color="#000" stop-opacity=".6"/>
+</linearGradient>
+
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a9ddff"/>
+<stop offset=".45" stop-color="#1d3c66"/>
+<stop offset="1" stop-color="#060a14"/>
+</linearGradient>
+
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff"/>
+<stop offset=".5" stop-color="#aab4c4"/>
+<stop offset="1" stop-color="#555e6e"/>
+</linearGradient>
+
+<filter id="gl" x="-20%" y="-200%" width="140%" height="500%">
+<feGaussianBlur stdDeviation="3"/>
+</filter>
+</defs>
+</svg>
 
 <div class="fabs">
-  <button class="fab" id="fMute" title="Sonido">🔊</button>
-  <button class="fab hidden" id="fPause" title="Pausa (Esc)">⏸</button>
-  <button class="fab" id="fFull" title="Pantalla completa">⛶</button>
+    <button class="fab" id="fMute" title="Sonido">🔊</button>
+    <button class="fab hidden" id="fPause" title="Pausa (Esc)">⏸</button>
+    <button class="fab" id="fFull" title="Pantalla completa">⛶</button>
 </div>
 
 <!-- INICIO -->
+
 <section id="mode" class="screen">
-  <div class="hero">
-    <h1>TURBO DECIMAL</h1>
-    <div class="sub">EL GRAN PREMIO</div>
-    <p class="lead">Multiplica decimales, activa el turbo y cruza la meta primero.</p>
-  </div>
-  <div class="cards" id="cards"></div>
-  <div class="foot">3 niveles · 15 preguntas por piloto · multiplicación de decimales</div>
+    <div class="hero">
+        <h1>TURBO DECIMAL</h1>
+        <div class="sub">EL GRAN PREMIO</div>
+        <p class="lead">Multiplica decimales, activa el turbo y cruza la meta primero.</p>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="foot">3 niveles · 15 preguntas por piloto · multiplicación de decimales</div>
 </section>
 
 <!-- ELEGIR CARRO -->
+
 <section id="setup" class="screen cen hidden">
-  <div class="panel setup-p">
-    <button class="btn ghost back" id="back">◀ Atrás</button>
-    <h1 id="sTitle" style="font-size:clamp(1.6rem,6vw,2.4rem);margin-top:34px">JUGADOR 1</h1>
-    <label for="name">Nombre del piloto</label>
-    <input type="text" id="name" maxlength="14">
-    <div class="stage"><div class="plw"><div class="plat"></div></div><div class="turn" id="prev"></div></div>
-    <div class="mnav"><button id="mPrev">◀</button><div id="mName"></div><button id="mNext">▶</button></div>
-    <label>Color</label>
-    <div class="sw" id="sw"></div>
-    <button class="btn" id="go"></button>
-  </div>
+    <div class="panel setup-p">
+        <button class="btn ghost back" id="back">◀ Atrás</button>
+
+        <h1 id="sTitle" style="font-size:clamp(1.6rem,6vw,2.4rem);margin-top:34px">
+            JUGADOR 1
+        </h1>
+
+        <label for="name">Nombre del piloto</label>
+        <input type="text" id="name" maxlength="14">
+
+        <div class="stage">
+            <div class="plw">
+                <div class="plat"></div>
+            </div>
+            <div class="turn" id="prev"></div>
+        </div>
+
+        <div class="mnav">
+            <button id="mPrev">◀</button>
+            <div id="mName"></div>
+            <button id="mNext">▶</button>
+        </div>
+
+        <label>Color</label>
+        <div class="sw" id="sw"></div>
+        <button class="btn" id="go"></button>
+    </div>
 </section>
 
 <!-- JUEGO -->
+
 <section id="game" class="screen hidden">
-  <div class="hud">
-    <div class="panel"><small>NIVEL</small><b id="hLv">1/3</b></div>
-    <div class="panel"><small>PREGUNTA</small><b id="hQ">1/5</b></div>
-    <div class="panel wide"><small>ESTRELLAS</small><b id="hSt"></b></div>
-  </div>
-  <div class="panel" id="qbox">
-    <div id="turn"></div>
-    <div id="story"></div>
-    <div class="big" id="op"></div>
-    <div class="opts" id="opts"></div>
-    <div id="toast"></div>
-  </div>
-  <div class="panel" id="track"></div>
+    <div class="hud">
+        <div class="panel">
+            <small>NIVEL</small>
+            <b id="hLv">1/3</b>
+        </div>
+
+        <div class="panel">
+            <small>PREGUNTA</small>
+            <b id="hQ">1/5</b>
+        </div>
+
+        <div class="panel wide">
+            <small>ESTRELLAS</small>
+            <b id="hSt"></b>
+        </div>
+    </div>
+
+    <div class="panel" id="qbox">
+        <div id="turn"></div>
+        <div id="story"></div>
+        <div class="big" id="op"></div>
+        <div class="opts" id="opts"></div>
+        <div id="toast"></div>
+    </div>
+
+    <div class="panel" id="track"></div>
 </section>
 
 <!-- PODIO -->
+
 <section id="podium" class="screen cen hidden">
-  <div class="panel">
-    <h2 id="pTitle">¡CAMPEÓN MATEMÁTICO!</h2>
-    <div class="medal" id="medal"></div>
-    <h1 id="pName" style="font-size:2rem"></h1>
-    <div class="stars" id="pStars"></div>
-    <p id="pPlace" style="margin:6px 0;font-weight:800"></p>
-    <div id="pRank"></div>
-    <div class="pb"><button class="btn or" id="again">🔁 REVANCHA</button><button class="btn ghost" id="menu">🏠 MENÚ</button></div>
-  </div>
+    <div class="panel">
+        <h2 id="pTitle">¡CAMPEÓN MATEMÁTICO!</h2>
+        <div class="medal" id="medal"></div>
+        <h1 id="pName" style="font-size:2rem"></h1>
+        <div class="stars" id="pStars"></div>
+        <p id="pPlace" style="margin:6px 0;font-weight:800"></p>
+        <div id="pRank"></div>
+
+        <div class="pb">
+            <button class="btn or" id="again">🔁 REVANCHA</button>
+            <button class="btn ghost" id="menu">🏠 MENÚ</button>
+        </div>
+    </div>
 </section>
 
-<div id="cd" class="ov hidden"><div class="lv"></div><div class="n"></div></div>
-<div id="exp" class="ov hidden"><div class="panel"><h2>¡Casi! Mira cómo se resuelve</h2><div class="st" id="expTxt"></div><button class="btn" id="next">Seguir ▶</button></div></div>
+<div id="cd" class="ov hidden">
+    <div class="lv"></div>
+    <div class="n"></div>
+</div>
+
+<div id="exp" class="ov hidden">
+    <div class="panel">
+        <h2>¡Casi! Mira cómo se resuelve</h2>
+        <div class="st" id="expTxt"></div>
+        <button class="btn" id="next">Seguir ▶</button>
+    </div>
+</div>
 
 <!-- PAUSA -->
+
 <div id="pause" class="ov hidden">
-  <div class="panel">
-    <h2>⏸ PAUSA</h2>
-    <p style="color:#b9c6ff;font-weight:700">La carrera está detenida</p>
-    <button class="btn" id="pResume">▶ Continuar</button>
-    <button class="btn or" id="pRestart">🔄 Reiniciar partida</button>
-    <button class="btn red" id="pQuit">🚪 Abandonar partida</button>
-    <div id="pConf" class="hidden">
-      <p style="margin-top:14px;font-weight:800">¿Seguro que quieres abandonar? Se pierde el progreso.</p>
-      <button class="btn red" id="pYes">Sí, abandonar</button>
-      <button class="btn ghost" id="pNo">No, seguir jugando</button>
+    <div class="panel">
+        <h2>⏸ PAUSA</h2>
+        <p style="color:#b9c6ff;font-weight:700">La carrera está detenida</p>
+
+        <button class="btn" id="pResume">▶ Continuar</button>
+        <button class="btn or" id="pRestart">🔄 Reiniciar partida</button>
+        <button class="btn red" id="pQuit">🚪 Abandonar partida</button>
+
+        <div id="pConf" class="hidden">
+            <p style="margin-top:14px;font-weight:800">
+                ¿Seguro que quieres abandonar? Se pierde el progreso.
+            </p>
+            <button class="btn red" id="pYes">Sí, abandonar</button>
+            <button class="btn ghost" id="pNo">No, seguir jugando</button>
+        </div>
     </div>
-  </div>
 </div>
 
 <script>
@@ -229,264 +393,766 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fm=x=>String(+(+x).toFixed(4)).replace('.',',');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-/* ---------- Video ---------- */
+/* ---------- VIDEO ---------- */
+
 const vid=$('#bg');
 vid.addEventListener('error',()=>vid.style.display='none');
 vid.play&&vid.play().catch(()=>{});
 document.addEventListener('click',()=>vid.play&&vid.play().catch(()=>{}),{once:true});
 
-/* ---------- Sonido ---------- */
+/* ---------- SONIDO ---------- */
+
 let AC,muted=false;
+
 function tone(f,d=.15,t='sine',v=.12,at=0,f2){
-  if(muted)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();
-  const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+at;
-  o.type=t;o.frequency.setValueAtTime(f,s);
-  if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
-  g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);
-  o.connect(g).connect(AC.destination);o.start(s);o.stop(s+d+.03);
+    if(muted)return;
+
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+
+    const o=AC.createOscillator(),
+          g=AC.createGain(),
+          s=AC.currentTime+at;
+
+    o.type=t;
+    o.frequency.setValueAtTime(f,s);
+
+    if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
+
+    g.gain.setValueAtTime(v,s);
+    g.gain.exponentialRampToValueAtTime(.001,s+d);
+
+    o.connect(g).connect(AC.destination);
+    o.start(s);
+    o.stop(s+d+.03);
 }
+
 const sfx={
-  ok:()=>{tone(120,.6,'sawtooth',.1,0,800);tone(660,.12,'square',.07,.15);tone(990,.25,'square',.07,.27)},
-  bad:()=>tone(250,.45,'sawtooth',.13,0,60),
-  tick:()=>tone(520,.18,'square',.1),
-  go:()=>{tone(1040,.6,'square',.12);tone(130,.8,'sawtooth',.08,0,500)},
-  win:()=>[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,.28,'triangle',.14,i*.14))
+    ok:()=>{
+        tone(120,.6,'sawtooth',.1,0,800);
+        tone(660,.12,'square',.07,.15);
+        tone(990,.25,'square',.07,.27)
+    },
+    bad:()=>tone(250,.45,'sawtooth',.13,0,60),
+    tick:()=>tone(520,.18,'square',.1),
+    go:()=>{
+        tone(1040,.6,'square',.12);
+        tone(130,.8,'sawtooth',.08,0,500)
+    },
+    win:()=>[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,.28,'triangle',.14,i*.14))
 };
-$('#fMute').onclick=e=>{muted=!muted;e.target.textContent=muted?'🔇':'🔊'};
+
+$('#fMute').onclick=e=>{
+    muted=!muted;
+    e.target.textContent=muted?'🔇':'🔊'
+};
+
 $('#fFull').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
 
-/* ---------- 6 modelos de carros (vista lateral, mira a la derecha) ---------- */
+/* ---------- MODELOS DE CARROS ---------- */
+
 const MODELS=[
-{n:'Rosso GT',t:'Deportivo italiano',
- body:'M6 72Q6 60 26 56L80 50Q104 26 146 25L178 28Q202 34 216 50L262 56Q294 60 294 72L294 79L6 79Z',
- glass:'M98 49Q112 32 144 29L174 31Q192 36 204 49Z',door:'M112 50L108 74M176 49L180 70',
- det:"<path d='M262 58Q284 58 292 64L270 64Z' fill='#fffbe0'/><path d='M8 62L22 60L22 66L8 68Z' fill='#ff2020'/><path d='M196 56L226 60L226 68L200 66Z' fill='#111' opacity='.8'/><path d='M10 56L40 52L40 55L10 59Z' fill='#111'/>",
- w:[[64,74,16],[238,74,16]]},
-{n:'Venom Hyper',t:'Hiperdeportivo',
- body:'M6 74L18 62Q50 56 88 52L120 36Q150 28 178 36L204 50L268 58Q296 64 296 74L296 79L6 79Z',
- glass:'M122 49L136 37Q154 32 174 38L192 49Z',door:'M146 50L150 72',
- det:"<path d='M30 58L120 40L170 36L110 54Z' fill='#0d0d12' opacity='.85'/><path d='M270 60L292 66L268 66Z' fill='#e8fbff'/><rect x='6' y='64' width='14' height='4' fill='#ff2020'/><path d='M190 58L220 62L214 70L188 66Z' fill='#0b0b10'/><path d='M262 78L298 78L298 81L258 81Z' fill='#111'/>",
- top:"<path d='M2 30L58 27L62 34L4 38Z' fill='#0d0d12'/><path d='M22 38L26 60M46 34L48 56' stroke='#222' stroke-width='4'/>",
- w:[[68,74,17],[240,74,17]]},
-{n:'Muscle V8',t:'Clásico americano',
- body:'M6 70L10 54L68 50L98 30L182 30L208 49L268 52Q294 56 294 70L294 79L6 79Z',
- glass:'M104 48L118 34L176 34L196 48Z',door:'M150 35L150 74',
- det:"<path d='M20 53L250 51' stroke='#fff' stroke-width='6' opacity='.85'/><path d='M226 50L256 50L252 45L230 45Z' fill='#111'/><rect x='276' y='56' width='16' height='7' rx='3' fill='#fffbe0'/><rect x='6' y='56' width='7' height='10' fill='#ff2020'/>",
- w:[[66,74,17],[236,74,17]]},
-{n:'Fórmula X',t:'Monoplaza de carreras',open:1,
- body:'M34 70L90 60L128 48Q150 38 166 44L176 56L262 66L294 70L294 76L34 76Z',
- glass:'M138 47Q152 36 166 47Z',door:'M100 62L170 60',
- det:"<circle cx='152' cy='42' r='7' fill='#ffd400'/><path d='M250 76L298 76L298 82L246 82Z' fill='#111'/><path d='M268 70L298 74' stroke='#fff' stroke-width='3'/>",
- top:"<path d='M2 28L50 26L50 32L2 34Z' fill='currentColor'/><path d='M26 34L30 62' stroke='#222' stroke-width='5'/>",
- w:[[66,72,19],[238,72,19]]},
-{n:'Sport Coupé',t:'Cupé alemán',
- body:'M6 74Q6 62 28 58L82 52Q108 24 152 24Q190 26 210 48L262 56Q292 60 292 74L292 79L6 79Z',
- glass:'M100 51Q114 30 148 28Q180 29 198 50Z',door:'M146 30L140 74',
- det:"<ellipse cx='272' cy='62' rx='9' ry='4' fill='#fffbe0'/><path d='M8 64L28 61L28 66L8 70Z' fill='#ff2020'/><path d='M6 60L26 56L26 59L6 63Z' fill='#111'/>",
- w:[[62,74,16],[236,74,16]]},
-{n:'Stealth Neón',t:'Futurista',
- body:'M6 76L38 58L112 52L152 30L192 42L288 62L296 76L296 79L6 79Z',
- glass:'M120 51L152 34L186 44L200 52Z',door:'M160 50L168 74',
- det:"<path d='M20 70L286 66' stroke='#00f2fe' stroke-width='3'/><path d='M40 60L150 56' stroke='#ff7b00' stroke-width='2.5'/><path d='M270 62L292 68L268 68Z' fill='#9ff'/><path d='M6 66L26 62L26 66L6 70Z' fill='#f0f'/>",
- w:[[66,74,16],[236,74,16]]}
+{
+    n:'Rosso GT',
+    t:'Deportivo italiano',
+    body:'M6 72Q6 60 26 56L80 50Q104 26 146 25L178 28Q202 34 216 50L262 56Q294 60 294 72L294 79L6 79Z',
+    glass:'M98 49Q112 32 144 29L174 31Q192 36 204 49Z',
+    door:'M112 50L108 74M176 49L180 70',
+    det:"<path d='M262 58Q284 58 292 64L270 64Z' fill='#fffbe0'/><path d='M8 62L22 60L22 66L8 68Z' fill='#ff2020'/><path d='M196 56L226 60L226 68L200 66Z' fill='#111' opacity='.8'/><path d='M10 56L40 52L40 55L10 59Z' fill='#111'/>",
+    w:[[64,74,16],[238,74,16]]
+},
+{
+    n:'Venom Hyper',
+    t:'Hiperdeportivo',
+    body:'M6 74L18 62Q50 56 88 52L120 36Q150 28 178 36L204 50L268 58Q296 64 296 74L296 79L6 79Z',
+    glass:'M122 49L136 37Q154 32 174 38L192 49Z',
+    door:'M146 50L150 72',
+    det:"<path d='M30 58L120 40L170 36L110 54Z' fill='#0d0d12' opacity='.85'/><path d='M270 60L292 66L268 66Z' fill='#e8fbff'/><rect x='6' y='64' width='14' height='4' fill='#ff2020'/><path d='M190 58L220 62L214 70L188 66Z' fill='#0b0b10'/><path d='M262 78L298 78L298 81L258 81Z' fill='#111'/>",
+    top:"<path d='M2 30L58 27L62 34L4 38Z' fill='#0d0d12'/><path d='M22 38L26 60M46 34L48 56' stroke='#222' stroke-width='4'/>",
+    w:[[68,74,17],[240,74,17]]
+},
+{
+    n:'Muscle V8',
+    t:'Clásico americano',
+    body:'M6 70L10 54L68 50L98 30L182 30L208 49L268 52Q294 56 294 70L294 79L6 79Z',
+    glass:'M104 48L118 34L176 34L196 48Z',
+    door:'M150 35L150 74',
+    det:"<path d='M20 53L250 51' stroke='#fff' stroke-width='6' opacity='.85'/><path d='M226 50L256 50L252 45L230 45Z' fill='#111'/><rect x='276' y='56' width='16' height='7' rx='3' fill='#fffbe0'/><rect x='6' y='56' width='7' height='10' fill='#ff2020'/>",
+    w:[[66,74,17],[236,74,17]]
+},
+{
+    n:'Fórmula X',
+    t:'Monoplaza de carreras',
+    open:1,
+    body:'M34 70L90 60L128 48Q150 38 166 44L176 56L262 66L294 70L294 76L34 76Z',
+    glass:'M138 47Q152 36 166 47Z',
+    door:'M100 62L170 60',
+    det:"<circle cx='152' cy='42' r='7' fill='#ffd400'/><path d='M250 76L298 76L298 82L246 82Z' fill='#111'/><path d='M268 70L298 74' stroke='#fff' stroke-width='3'/>",
+    top:"<path d='M2 28L50 26L50 32L2 34Z' fill='currentColor'/><path d='M26 34L30 62' stroke='#222' stroke-width='5'/>",
+    w:[[66,72,19],[238,72,19]]
+},
+{
+    n:'Sport Coupé',
+    t:'Cupé alemán',
+    body:'M6 74Q6 62 28 58L82 52Q108 24 152 24Q190 26 210 48L262 56Q292 60 292 74L292 79L6 79Z',
+    glass:'M100 51Q114 30 148 28Q180 29 198 50Z',
+    door:'M146 30L140 74',
+    det:"<ellipse cx='272' cy='62' rx='9' ry='4' fill='#fffbe0'/><path d='M8 64L28 61L28 66L8 70Z' fill='#ff2020'/><path d='M6 60L26 56L26 59L6 63Z' fill='#111'/>",
+    w:[[62,74,16],[236,74,16]]
+},
+{
+    n:'Stealth Neón',
+    t:'Futurista',
+    body:'M6 76L38 58L112 52L152 30L192 42L288 62L296 76L296 79L6 79Z',
+    glass:'M120 51L152 34L186 44L200 52Z',
+    door:'M160 50L168 74',
+    det:"<path d='M20 70L286 66' stroke='#00f2fe' stroke-width='3'/><path d='M40 60L150 56' stroke='#ff7b00' stroke-width='2.5'/><path d='M270 62L292 68L268 68Z' fill='#9ff'/><path d='M6 66L26 62L26 66L6 70Z' fill='#f0f'/>",
+    w:[[66,74,16],[236,74,16]]
+}
 ];
+
 function car(i,c){
-  const m=MODELS[i];let w='';
-  m.w.forEach(([x,y,r])=>{
-    w+=(m.open?'':`<circle cx="${x}" cy="${y}" r="${r+4}" fill="#07070c"/>`)+`<circle cx="${x}" cy="${y}" r="${r}" fill="#101016"/><circle cx="${x}" cy="${y}" r="${(r*.68).toFixed(1)}" fill="url(#rim)"/><g class="wheel"><circle cx="${x}" cy="${y}" r="${(r*.66).toFixed(1)}" fill="none" stroke="#2a2f3a" stroke-width="2"/>`;
-    for(let k=0;k<5;k++){const a=k*1.2566;w+=`<path d="M${x} ${y}L${(x+Math.cos(a)*r*.66).toFixed(1)} ${(y+Math.sin(a)*r*.66).toFixed(1)}" stroke="#2a2f3a" stroke-width="3"/>`}
-    w+=`<circle cx="${x}" cy="${y}" r="3" fill="#222"/></g>`;
-  });
-  return `<svg viewBox="0 0 300 100" style="color:${c}">
-<ellipse cx="150" cy="91" rx="135" ry="6" fill="rgba(0,0,0,.55)"/>
-<g class="flame"><path d="M10 70L-34 62L-16 70L-40 76L-12 78L-28 88L10 78Z" fill="#ff7b00"/><path d="M10 71L-14 68L-4 73L-16 76L10 76Z" fill="#ffe14d"/></g>
-<rect x="40" y="80" width="220" height="7" rx="3" fill="#00f2fe" opacity=".7" filter="url(#gl)"/>
-<path d="${m.body}" fill="currentColor"/><path d="${m.body}" fill="url(#shine)"/>
-<path d="${m.glass}" fill="url(#glass)"/><path d="${m.door}" stroke="rgba(0,0,0,.45)" stroke-width="1.5" fill="none"/>
-${m.det||''}${w}${m.top||''}</svg>`;
+    const m=MODELS[i];
+    let w='';
+
+    m.w.forEach(([x,y,r])=>{
+        w+=(m.open?'':`<circle cx="${x}" cy="${y}" r="${r+4}" fill="#07070c"/>`)+
+        `<circle cx="${x}" cy="${y}" r="${r}" fill="#101016"/>
+        <circle cx="${x}" cy="${y}" r="${(r*.68).toFixed(1)}" fill="url(#rim)"/>
+        <g class="wheel">
+        <circle cx="${x}" cy="${y}" r="${(r*.66).toFixed(1)}" fill="none" stroke="#2a2f3a" stroke-width="2"/>`;
+
+        for(let k=0;k<5;k++){
+            const a=k*1.2566;
+            w+=`<path d="M${x} ${y}L${(x+Math.cos(a)*r*.66).toFixed(1)} ${(y+Math.sin(a)*r*.66).toFixed(1)}" stroke="#2a2f3a" stroke-width="3"/>`
+        }
+
+        w+=`<circle cx="${x}" cy="${y}" r="3" fill="#222"/></g>`;
+    });
+
+    return `<svg viewBox="0 0 300 100" style="color:${c}">
+    <ellipse cx="150" cy="91" rx="135" ry="6" fill="rgba(0,0,0,.55)"/>
+    <g class="flame">
+        <path d="M10 70L-34 62L-16 70L-40 76L-12 78L-28 88L10 78Z" fill="#ff7b00"/>
+        <path d="M10 71L-14 68L-4 73L-16 76L10 76Z" fill="#ffe14d"/>
+    </g>
+    <rect x="40" y="80" width="220" height="7" rx="3" fill="#00f2fe" opacity=".7" filter="url(#gl)"/>
+    <path d="${m.body}" fill="currentColor"/>
+    <path d="${m.body}" fill="url(#shine)"/>
+    <path d="${m.glass}" fill="url(#glass)"/>
+    <path d="${m.door}" stroke="rgba(0,0,0,.45)" stroke-width="1.5" fill="none"/>
+    ${m.det||''}${w}${m.top||''}
+    </svg>`;
 }
 
-/* ---------- Pantalla de inicio (tarjetas) ---------- */
+/* ---------- PANTALLA DE INICIO ---------- */
+
 const ICONS=[
- [[0,'#e10600','left:50%;margin-left:-100px;top:42px']],
- [[1,'#0a4bff','left:2%;top:14px'],[4,'#ffd400','right:2%;top:76px']],
- [[3,'#16d964','left:0;top:0'],[5,'#b86bff','left:50%;margin-left:-100px;top:54px'],[0,'#ff7b00','right:0;top:108px']]
+    [[0,'#e10600','left:50%;margin-left:-100px;top:42px']],
+    [[1,'#0a4bff','left:2%;top:14px'],[4,'#ffd400','right:2%;top:76px']],
+    [[3,'#16d964','left:0;top:0'],[5,'#b86bff','left:50%;margin-left:-100px;top:54px'],[0,'#ff7b00','right:0;top:108px']]
 ];
-const CT=[['1 JUGADOR','Compite contra el rival'],['2 JUGADORES','Duelo por turnos'],['3 JUGADORES','Gran Premio completo']];
-$('#cards').innerHTML=ICONS.map((ic,n)=>`<button class="card" data-n="${n+1}">
-<span class="nb">${n+1}</span>
-<span class="ico turbo">${ic.map(([m,c,st],i)=>car(m,c).replace('<svg ',`<svg style="${st};animation-delay:-${i*.9}s;color:${c}" `)).join('')}</span>
-<span class="ct">${CT[n][0]}</span><span class="cs">${CT[n][1]}</span><span class="cg">ELEGIR ▶</span></button>`).join('');
 
-/* ---------- Configuración de jugadores ---------- */
-const COLORS=['#e10600','#0a4bff','#ffd400','#16d964','#b86bff','#ff7b00','#f2f2f2','#14e6ff'];
+const CT=[
+    ['1 JUGADOR','Compite contra el rival'],
+    ['2 JUGADORES','Duelo por turnos'],
+    ['3 JUGADORES','Gran Premio completo']
+];
+
+$('#cards').innerHTML=ICONS.map((ic,n)=>`
+    <button class="card" data-n="${n+1}">
+        <span class="nb">${n+1}</span>
+        <span class="ico turbo">
+            ${ic.map(([m,c,st],i)=>car(m,c).replace('<svg ',`<svg style="${st};animation-delay:-${i*.9}s;color:${c}" `)).join('')}
+        </span>
+        <span class="ct">${CT[n][0]}</span>
+        <span class="cs">${CT[n][1]}</span>
+        <span class="cg">ELEGIR ▶</span>
+    </button>
+`).join('');
+
+/* ---------- CONFIGURACIÓN DE JUGADORES ---------- */
+
+const COLORS=[
+    '#e10600',
+    '#0a4bff',
+    '#ffd400',
+    '#16d964',
+    '#b86bff',
+    '#ff7b00',
+    '#f2f2f2',
+    '#14e6ff'
+];
+
 const RIVAL='#7a2cff';
+
 let N=1,K=0,cfg={},CF=[];
-$('#sw').innerHTML=COLORS.map(c=>`<button style="background:${c};color:${c}" data-c="${c}"></button>`).join('');
-$('#cards').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;N=+b.dataset.n;K=0;CF=[];tone(600,.12,'square',.08);openSetup()};
+
+$('#sw').innerHTML=COLORS.map(c=>`
+    <button style="background:${c};color:${c}" data-c="${c}"></button>
+`).join('');
+
+$('#cards').onclick=e=>{
+    const b=e.target.closest('[data-n]');
+    if(!b)return;
+
+    N=+b.dataset.n;
+    K=0;
+    CF=[];
+    tone(600,.12,'square',.08);
+    openSetup();
+};
+
 function openSetup(){
-  cfg={m:K%MODELS.length,c:COLORS[K%COLORS.length]};
-  $('#sTitle').textContent=N>1?`JUGADOR ${K+1} DE ${N}`:'TU CARRO';
-  $('#name').value='';$('#name').placeholder='Jugador '+(K+1);
-  $('#go').textContent=K<N-1?'SIGUIENTE JUGADOR ▶':'🏁 ¡A CORRER!';
-  show('setup');renderPrev();
+    cfg={m:K%MODELS.length,c:COLORS[K%COLORS.length]};
+
+    $('#sTitle').textContent=N>1?`JUGADOR ${K+1} DE ${N}`:'TU CARRO';
+    $('#name').value='';
+    $('#name').placeholder='Jugador '+(K+1);
+    $('#go').textContent=K<N-1?'SIGUIENTE JUGADOR ▶':'🏁 ¡A CORRER!';
+
+    show('setup');
+    renderPrev();
 }
+
 function renderPrev(){
-  $('#prev').innerHTML=car(cfg.m,cfg.c);$('#prev').classList.add('turbo');
-  $('#mName').innerHTML=`${MODELS[cfg.m].n}<small>${MODELS[cfg.m].t} · ${cfg.m+1}/${MODELS.length}</small>`;
-  document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c===cfg.c));
+    $('#prev').innerHTML=car(cfg.m,cfg.c);
+    $('#prev').classList.add('turbo');
+
+    $('#mName').innerHTML=`${MODELS[cfg.m].n}<small>${MODELS[cfg.m].t} · ${cfg.m+1}/${MODELS.length}</small>`;
+
+    document.querySelectorAll('#sw button').forEach(b=>b.classList.toggle('on',b.dataset.c===cfg.c));
 }
-$('#mPrev').onclick=()=>{cfg.m=(cfg.m+MODELS.length-1)%MODELS.length;renderPrev();tone(420,.1,'square',.07)};
-$('#mNext').onclick=()=>{cfg.m=(cfg.m+1)%MODELS.length;renderPrev();tone(520,.1,'square',.07)};
-$('#sw').onclick=e=>{const c=e.target.dataset.c;if(!c)return;cfg.c=c;renderPrev();tone(700,.08,'square',.06)};
-$('#back').onclick=()=>{if(K>0){K--;CF.pop();openSetup()}else show('mode')};
+
+$('#mPrev').onclick=()=>{
+    cfg.m=(cfg.m+MODELS.length-1)%MODELS.length;
+    renderPrev();
+    tone(420,.1,'square',.07)
+};
+
+$('#mNext').onclick=()=>{
+    cfg.m=(cfg.m+1)%MODELS.length;
+    renderPrev();
+    tone(520,.1,'square',.07)
+};
+
+$('#sw').onclick=e=>{
+    const c=e.target.dataset.c;
+    if(!c)return;
+    cfg.c=c;
+    renderPrev();
+    tone(700,.08,'square',.06)
+};
+
+$('#back').onclick=()=>{
+    if(K>0){
+        K--;
+        CF.pop();
+        openSetup()
+    }else show('mode')
+};
+
 $('#go').onclick=()=>{
-  CF.push({name:$('#name').value.trim().slice(0,14)||'Jugador '+(K+1),m:cfg.m,c:cfg.c});
-  K++;sfx.tick();K<N?openSetup():startGame();
+    CF.push({
+        name:$('#name').value.trim().slice(0,14)||'Jugador '+(K+1),
+        m:cfg.m,
+        c:cfg.c
+    });
+
+    K++;
+    sfx.tick();
+    K<N?openSetup():startGame();
 };
 
-/* ---------- Preguntas ---------- */
+/* ---------- PREGUNTAS ---------- */
+
 const T3=[
- ()=>{const A=rnd(12,59),B=rnd(2,6);return{A,da:1,B,db:0,s:`🥭 Un kilo de mango cuesta $${fm(A/10)}. ¿Cuánto pagas por ${B} kilos?`}},
- ()=>{const A=rnd(15,25),B=rnd(3,8);return{A,da:1,B,db:0,s:`🧃 Cada botella de jugo trae ${fm(A/10)} litros. ¿Cuántos litros hay en ${B} botellas?`}},
- ()=>{const A=rnd(11,39),B=rnd(11,45);return{A,da:1,B,db:1,s:`🏎️ Un piloto recorre ${fm(A/10)} km por minuto. ¿Cuántos km recorre en ${fm(B/10)} minutos?`}},
- ()=>{const A=rnd(21,59),B=rnd(12,39);return{A,da:1,B,db:1,s:`📐 Un terreno mide ${fm(A/10)} m de largo y ${fm(B/10)} m de ancho. ¿Cuál es su área en m²?`}},
- ()=>{const A=rnd(11,29),B=rnd(25,80);return{A,da:1,B,db:1,s:`⛽ Un litro de gasolina cuesta $${fm(A/10)}. ¿Cuánto cuestan ${fm(B/10)} litros?`}}
+    ()=>{
+        const A=rnd(12,59),B=rnd(2,6);
+        return{
+            A,da:1,B,db:0,
+            s:`🥭 Un kilo de mango cuesta $${fm(A/10)}. ¿Cuánto pagas por ${B} kilos?`
+        }
+    },
+    ()=>{
+        const A=rnd(15,25),B=rnd(3,8);
+        return{
+            A,da:1,B,db:0,
+            s:`🧃 Cada botella de jugo trae ${fm(A/10)} litros. ¿Cuántos litros hay en ${B} botellas?`
+        }
+    },
+    ()=>{
+        const A=rnd(11,39),B=rnd(11,45);
+        return{
+            A,da:1,B,db:1,
+            s:`🏎️ Un piloto recorre ${fm(A/10)} km por minuto. ¿Cuántos km recorre en ${fm(B/10)} minutos?`
+        }
+    },
+    ()=>{
+        const A=rnd(21,59),B=rnd(12,39);
+        return{
+            A,da:1,B,db:1,
+            s:`📐 Un terreno mide ${fm(A/10)} m de largo y ${fm(B/10)} m de ancho. ¿Cuál es su área en m²?`
+        }
+    },
+    ()=>{
+        const A=rnd(11,29),B=rnd(25,80);
+        return{
+            A,da:1,B,db:1,
+            s:`⛽ Un litro de gasolina cuesta $${fm(A/10)}. ¿Cuánto cuestan ${fm(B/10)} litros?`
+        }
+    }
 ];
+
 function make(level){
-  let q;
-  if(level===1){let A;do A=rnd(12,99);while(A%10===0);q={A,da:1,B:rnd(2,9),db:0,s:'Resuelve la multiplicación'}}
-  else if(level===2){q={A:rnd(11,59),da:1,B:rnd(11,49),db:1,s:'Multiplica dos decimales'}}
-  else q=S.pool[rnd(0,S.pool.length-1)]();
-  q.C=q.A*q.B;q.d=q.da+q.db;q.val=+(q.C/10**q.d).toFixed(4);
-  q.op=`${fm(q.A/10**q.da)} <em>×</em> ${fm(q.B/10**q.db)}`;
-  const set=new Set([fm(q.val)]);
-  const c=shuf([q.val*10,q.val/10,(q.C+rnd(1,9))/10**q.d,Math.abs(q.C-rnd(1,9))/10**q.d,(q.C+10)/10**q.d,q.val*100,(q.C+rnd(11,30))/10**q.d]);
-  for(const x of c){if(set.size>=4)break;if(x>0)set.add(fm(x))}
-  q.opts=shuf([...set]);q.ans=fm(q.val);return q;
+    let q;
+
+    if(level===1){
+        let A;
+        do A=rnd(12,99);
+        while(A%10===0);
+
+        q={
+            A,
+            da:1,
+            B:rnd(2,9),
+            db:0,
+            s:'Resuelve la multiplicación'
+        }
+    }
+    else if(level===2){
+        q={
+            A:rnd(11,59),
+            da:1,
+            B:rnd(11,49),
+            db:1,
+            s:'Multiplica dos decimales'
+        }
+    }
+    else q=S.pool[rnd(0,S.pool.length-1)]();
+
+    q.C=q.A*q.B;
+    q.d=q.da+q.db;
+    q.val=+(q.C/10**q.d).toFixed(4);
+
+    q.op=`${fm(q.A/10**q.da)} <em>×</em> ${fm(q.B/10**q.db)}`;
+
+    const set=new Set([fm(q.val)]);
+
+    const c=shuf([
+        q.val*10,
+        q.val/10,
+        (q.C+rnd(1,9))/10**q.d,
+        Math.abs(q.C-rnd(1,9))/10**q.d,
+        (q.C+10)/10**q.d,
+        q.val*100,
+        (q.C+rnd(11,30))/10**q.d
+    ]);
+
+    for(const x of c){
+        if(set.size>=4)break;
+        if(x>0)set.add(fm(x))
+    }
+
+    q.opts=shuf([...set]);
+    q.ans=fm(q.val);
+
+    return q;
 }
 
-/* ---------- Flujo del juego ---------- */
-let S={},GID=0,PAUSED=false;const STEP=86/15;
+/* ---------- FLUJO DEL JUEGO ---------- */
+
+let S={},GID=0,PAUSED=false;
+const STEP=86/15;
+
 function show(id){
-  ['mode','setup','game','podium'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));
-  $('#fPause').classList.toggle('hidden',id!=='game');
-}
-function toStart(){
-  GID++;PAUSED=false;
-  ['cd','exp','pause'].forEach(x=>$('#'+x).classList.add('hidden'));
-  confOn=false;$('#conf').getContext('2d').clearRect(0,0,9999,9999);show('mode');
-}
-async function wait(ms,gid){await sleep(ms);while(PAUSED&&gid===GID)await sleep(120);return gid===GID}
-const lane=(tag,svg,id)=>`<div class="lane" id="L${id}"><span class="tag">${tag}</span><div class="fin"></div><div class="car" id="${id}" style="--p:0">${svg}</div></div>`;
-function setPos(){S.P.forEach((p,i)=>$('#c'+i).style.setProperty('--p',p.p));if(S.solo)$('#cr').style.setProperty('--p',S.r)}
-function hud(){
-  $('#hLv').textContent=S.level+'/3';$('#hQ').textContent=(S.q+1)+'/5';
-  $('#hSt').innerHTML=S.P.map(p=>`<span style="color:${p.c}">${esc(p.name)} ⭐${p.stars}</span>`).join(' · ');
-}
-async function countdown(level,gid){
-  const cd=$('#cd');cd.classList.remove('hidden');cd.querySelector('.lv').textContent='NIVEL '+level+' · '+['','DECIMAL × ENTERO','DECIMAL × DECIMAL','PROBLEMAS DE LA VIDA REAL'][level];
-  const e=cd.querySelector('.n');
-  for(const n of ['3','2','1','¡YA!']){
-    e.textContent=n;e.style.animation='none';e.offsetWidth;e.style.animation='';n==='¡YA!'?sfx.go():sfx.tick();
-    if(!await wait(n==='¡YA!'?800:850,gid)){cd.classList.add('hidden');return false}
-  }
-  cd.classList.add('hidden');return true;
-}
-async function startGame(){
-  const gid=++GID;PAUSED=false;
-  ['pause','exp','cd'].forEach(x=>$('#'+x).classList.add('hidden'));
-  confOn=false;$('#conf').getContext('2d').clearRect(0,0,9999,9999);
-  S={P:CF.map(c=>({...c,stars:0,ok:0,p:0})),r:0,level:1,q:0,turn:0,pool:shuf(T3),gid};
-  S.solo=S.P.length===1;
-  $('#track').innerHTML=S.P.map((p,i)=>lane(esc(p.name),car(p.m,p.c),'c'+i)).join('')+(S.solo?lane('RIVAL',car(1,RIVAL),'cr'):'');
-  show('game');hud();
-  if(!await countdown(1,gid))return;
-  load();
-}
-function load(){
-  const p=S.P[S.turn];S.cur=make(S.level);S.lock=false;hud();
-  document.querySelectorAll('.lane').forEach(l=>l.classList.remove('act'));$('#Lc'+S.turn).classList.add('act');
-  $('#turn').innerHTML=S.solo?'':`🎮 Turno de <b style="color:${p.c}">${esc(p.name)}</b>`;
-  if(!S.solo)sfx.tick();
-  $('#story').textContent=S.cur.s;$('#op').innerHTML=S.cur.op+' <em>=</em> ?';$('#toast').textContent='';
-  $('#opts').innerHTML=S.cur.opts.map(o=>`<button class="opt" data-v="${o}">${o}</button>`).join('');
-}
-const MSG=['¡TURBO ACTIVADO! 🔥','¡Qué velocidad! 🚀','¡Perfecto, crack! ⭐','¡Imparable! 🏎️','¡Decimales dominados! 💪'];
-const turbo=id=>{const c=$('#'+id);c.classList.add('turbo');setTimeout(()=>c.classList.remove('turbo'),1400)};
-$('#opts').onclick=e=>{
-  const b=e.target.closest('.opt');if(!b||S.lock||PAUSED)return;S.lock=true;
-  const q=S.cur,p=S.P[S.turn],good=b.dataset.v===q.ans,gid=S.gid;
-  document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v===q.ans)x.classList.add('ok')});
-  if(good){
-    p.stars++;p.ok++;p.p=Math.min(p.p+STEP,96);if(S.solo)S.r=Math.min(S.r+1.3,90);setPos();
-    turbo('c'+S.turn);sfx.ok();$('#toast').textContent=MSG[rnd(0,MSG.length-1)];hud();setTimeout(()=>advance(gid),1500);
-  }else{
-    b.classList.remove('ok');b.classList.add('no');
-    if(S.solo){S.r=Math.min(S.r+STEP*.9,96);setPos();turbo('cr')}
-    sfx.bad();
-    $('#expTxt').innerHTML=`<b>La respuesta es ${q.ans}</b><br><br>
-    <b>Paso 1:</b> Quita las comas y multiplica: ${q.A} × ${q.B} = <b>${q.C}</b><br>
-    <b>Paso 2:</b> Cuenta los decimales de los dos números: ${q.da} + ${q.db} = <b>${q.d}</b><br>
-    <b>Paso 3:</b> En ${q.C}, cuenta ${q.d} lugar${q.d>1?'es':''} desde la derecha y pon la coma: <b>${q.ans}</b>`;
-    setTimeout(()=>{if(gid===GID)$('#exp').classList.remove('hidden')},700);
-  }
-};
-$('#next').onclick=()=>{$('#exp').classList.add('hidden');advance(S.gid)};
-async function advance(gid){
-  if(!await wait(0,gid))return;
-  S.turn++;if(S.turn>=S.P.length){S.turn=0;S.q++}
-  if(S.q>=5){S.level++;S.q=0;if(S.level>3)return finish(gid);hud();if(!await countdown(S.level,gid))return}
-  load();
+    ['mode','setup','game','podium'].forEach(x=>$('#'+x).classList.toggle('hidden',x!==id));
+    $('#fPause').classList.toggle('hidden',id!=='game');
 }
 
-/* ---------- Pausa / abandonar ---------- */
-function resetConf(){$('#pConf').classList.add('hidden');$('#pQuit').classList.remove('hidden')}
-function pause(on){
-  if($('#game').classList.contains('hidden'))return;
-  PAUSED=on;$('#pause').classList.toggle('hidden',!on);resetConf();
+function toStart(){
+    GID++;
+    PAUSED=false;
+
+    ['cd','exp','pause'].forEach(x=>$('#'+x).classList.add('hidden'));
+
+    confOn=false;
+    $('#conf').getContext('2d').clearRect(0,0,9999,9999);
+    show('mode');
 }
+
+async function wait(ms,gid){
+    await sleep(ms);
+
+    while(PAUSED&&gid===GID)await sleep(120);
+
+    return gid===GID
+}
+
+const lane=(tag,svg,id)=>`
+    <div class="lane" id="L${id}">
+        <span class="tag">${tag}</span>
+        <div class="fin"></div>
+        <div class="car" id="${id}" style="--p:0">
+            ${svg}
+        </div>
+    </div>
+`;
+
+function setPos(){
+    S.P.forEach((p,i)=>$('#c'+i).style.setProperty('--p',p.p));
+
+    if(S.solo)$('#cr').style.setProperty('--p',S.r)
+}
+
+function hud(){
+    $('#hLv').textContent=S.level+'/3';
+    $('#hQ').textContent=(S.q+1)+'/5';
+
+    $('#hSt').innerHTML=S.P.map(p=>`
+        <span style="color:${p.c}">${esc(p.name)} ⭐${p.stars}</span>
+    `).join(' · ');
+}
+
+async function countdown(level,gid){
+    const cd=$('#cd');
+
+    cd.classList.remove('hidden');
+
+    cd.querySelector('.lv').textContent='NIVEL '+level+' · '+[
+        '',
+        'DECIMAL × ENTERO',
+        'DECIMAL × DECIMAL',
+        'PROBLEMAS DE LA VIDA REAL'
+    ][level];
+
+    const e=cd.querySelector('.n');
+
+    for(const n of ['3','2','1','¡YA!']){
+        e.textContent=n;
+        e.style.animation='none';
+        e.offsetWidth;
+        e.style.animation='';
+
+        n==='¡YA!'?sfx.go():sfx.tick();
+
+        if(!await wait(n==='¡YA!'?800:850,gid)){
+            cd.classList.add('hidden');
+            return false
+        }
+    }
+
+    cd.classList.add('hidden');
+    return true;
+}
+
+async function startGame(){
+    const gid=++GID;
+
+    PAUSED=false;
+
+    ['pause','exp','cd'].forEach(x=>$('#'+x).classList.add('hidden'));
+
+    confOn=false;
+    $('#conf').getContext('2d').clearRect(0,0,9999,9999);
+
+    S={
+        P:CF.map(c=>({...c,stars:0,ok:0,p:0})),
+        r:0,
+        level:1,
+        q:0,
+        turn:0,
+        pool:shuf(T3),
+        gid
+    };
+
+    S.solo=S.P.length===1;
+
+    $('#track').innerHTML=S.P.map((p,i)=>
+        lane(esc(p.name),car(p.m,p.c),'c'+i)
+    ).join('')+(S.solo?lane('RIVAL',car(1,RIVAL),'cr'):'');
+
+    show('game');
+    hud();
+
+    if(!await countdown(1,gid))return;
+
+    load();
+}
+
+function load(){
+    const p=S.P[S.turn];
+
+    S.cur=make(S.level);
+    S.lock=false;
+
+    hud();
+
+    document.querySelectorAll('.lane').forEach(l=>l.classList.remove('act'));
+
+    $('#Lc'+S.turn).classList.add('act');
+
+    $('#turn').innerHTML=S.solo?'':`🎮 Turno de <b style="color:${p.c}">${esc(p.name)}</b>`;
+
+    if(!S.solo)sfx.tick();
+
+    $('#story').textContent=S.cur.s;
+    $('#op').innerHTML=S.cur.op+' <em>=</em> ?';
+    $('#toast').textContent='';
+
+    $('#opts').innerHTML=S.cur.opts.map(o=>`
+        <button class="opt" data-v="${o}">${o}</button>
+    `).join('');
+}
+
+const MSG=[
+    '¡TURBO ACTIVADO! 🔥',
+    '¡Qué velocidad! 🚀',
+    '¡Perfecto, crack! ⭐',
+    '¡Imparable! 🏎️',
+    '¡Decimales dominados! 💪'
+];
+
+const turbo=id=>{
+    const c=$('#'+id);
+
+    c.classList.add('turbo');
+
+    setTimeout(()=>c.classList.remove('turbo'),1400)
+};
+
+$('#opts').onclick=e=>{
+    const b=e.target.closest('.opt');
+
+    if(!b||S.lock||PAUSED)return;
+
+    S.lock=true;
+
+    const q=S.cur,
+          p=S.P[S.turn],
+          good=b.dataset.v===q.ans,
+          gid=S.gid;
+
+    document.querySelectorAll('.opt').forEach(x=>{
+        x.disabled=true;
+
+        if(x.dataset.v===q.ans)x.classList.add('ok')
+    });
+
+    if(good){
+        p.stars++;
+        p.ok++;
+        p.p=Math.min(p.p+STEP,96);
+
+        if(S.solo)S.r=Math.min(S.r+1.3,90);
+
+        setPos();
+
+        turbo('c'+S.turn);
+        sfx.ok();
+
+        $('#toast').textContent=MSG[rnd(0,MSG.length-1)];
+
+        hud();
+
+        setTimeout(()=>advance(gid),1500);
+
+    }else{
+        b.classList.remove('ok');
+        b.classList.add('no');
+
+        if(S.solo){
+            S.r=Math.min(S.r+STEP*.9,96);
+            setPos();
+            turbo('cr')
+        }
+
+        sfx.bad();
+
+        $('#expTxt').innerHTML=`
+            <b>La respuesta es ${q.ans}</b><br><br>
+            <b>Paso 1:</b> Quita las comas y multiplica: ${q.A} × ${q.B} = <b>${q.C}</b><br>
+            <b>Paso 2:</b> Cuenta los decimales de los dos números: ${q.da} + ${q.db} = <b>${q.d}</b><br>
+            <b>Paso 3:</b> En ${q.C}, cuenta ${q.d} lugar${q.d>1?'es':''} desde la derecha y pon la coma: <b>${q.ans}</b>
+        `;
+
+        setTimeout(()=>{
+            if(gid===GID)$('#exp').classList.remove('hidden')
+        },700);
+    }
+};
+
+$('#next').onclick=()=>{
+    $('#exp').classList.add('hidden');
+    advance(S.gid)
+};
+
+async function advance(gid){
+    if(!await wait(0,gid))return;
+
+    S.turn++;
+
+    if(S.turn>=S.P.length){
+        S.turn=0;
+        S.q++
+    }
+
+    if(S.q>=5){
+        S.level++;
+        S.q=0;
+
+        if(S.level>3)return finish(gid);
+
+        hud();
+
+        if(!await countdown(S.level,gid))return
+    }
+
+    load();
+}
+
+/* ---------- PAUSA Y ABANDONAR ---------- */
+
+function resetConf(){
+    $('#pConf').classList.add('hidden');
+    $('#pQuit').classList.remove('hidden')
+}
+
+function pause(on){
+    if($('#game').classList.contains('hidden'))return;
+
+    PAUSED=on;
+    $('#pause').classList.toggle('hidden',!on);
+
+    resetConf();
+}
+
 $('#fPause').onclick=()=>pause(true);
+
 $('#pResume').onclick=()=>pause(false);
+
 $('#pRestart').onclick=()=>startGame();
-$('#pQuit').onclick=()=>{$('#pConf').classList.remove('hidden');$('#pQuit').classList.add('hidden')};
+
+$('#pQuit').onclick=()=>{
+    $('#pConf').classList.remove('hidden');
+    $('#pQuit').classList.add('hidden')
+};
+
 $('#pNo').onclick=resetConf;
 $('#pYes').onclick=toStart;
+
 document.addEventListener('keydown',e=>{
-  if((e.key==='Escape'||e.key==='p'||e.key==='P')&&!$('#game').classList.contains('hidden'))pause(!PAUSED);
+    if((e.key==='Escape'||e.key==='p'||e.key==='P')&&!$('#game').classList.contains('hidden')){
+        pause(!PAUSED)
+    }
 });
 
-/* ---------- Podio ---------- */
+/* ---------- PODIO ---------- */
+
 async function finish(gid){
-  const rk=[...S.P].sort((a,b)=>b.stars-a.stars),tops=rk.filter(p=>p.stars===rk[0].stars);
-  const win=!S.solo||S.P[0].p>=S.r;
-  if(win){S.P[S.P.indexOf(rk[0])].p=100}else S.r=100;
-  setPos();
-  if(!await wait(1500,gid))return;
-  show('podium');sfx.win();
-  $('#pTitle').textContent=win?'¡CAMPEÓN MATEMÁTICO!':'¡BUENA CARRERA!';
-  $('#pName').innerHTML=tops.map(p=>`<span style="color:${p.c}">${esc(p.name)}</span>`).join(' & ');
-  $('#pStars').textContent='⭐'.repeat(Math.max(1,Math.ceil(rk[0].stars/3)));
-  $('#pPlace').textContent=S.solo?(win?'🥇 ¡Cruzaste la meta en 1.er lugar!':'🥈 El rival ganó esta vez. ¡Revancha!'):(tops.length>1?'🤝 ¡Hubo empate en la cima!':'🏁 ¡Ganó la carrera!');
-  $('#pRank').innerHTML=rk.map((p,i)=>`<div class="row">${['🥇','🥈','🥉'][i]} <span style="color:${p.c}">${esc(p.name)}</span> · ⭐ ${p.stars}/15 · ${MODELS[p.m].n}</div>`).join('');
-  $('#medal').innerHTML=`<svg viewBox="0 0 200 240"><path d="M60 0H100L120 70H80Z" fill="#ff7b00"/><path d="M140 0H100L80 70H120Z" fill="#00c8ff"/>
-  <circle cx="100" cy="150" r="78" fill="#b8860b"/><circle cx="100" cy="150" r="70" fill="#ffd400"/><circle cx="100" cy="150" r="56" fill="none" stroke="#b8860b" stroke-width="4" stroke-dasharray="6 5"/>
-  <text x="100" y="140" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="18" fill="#7a4a00">CAMPEÓN</text>
-  <text x="100" y="164" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="14" fill="#7a4a00">MATEMÁTICO</text>
-  <text x="100" y="196" text-anchor="middle" font-size="30">🏆</text></svg>`;
-  confetti();
+    const rk=[...S.P].sort((a,b)=>b.stars-a.stars),
+          tops=rk.filter(p=>p.stars===rk[0].stars);
+
+    const win=!S.solo||S.P[0].p>=S.r;
+
+    if(win){
+        S.P[S.P.indexOf(rk[0])].p=100
+    }else S.r=100;
+
+    setPos();
+
+    if(!await wait(1500,gid))return;
+
+    show('podium');
+    sfx.win();
+
+    $('#pTitle').textContent=win?'¡CAMPEÓN MATEMÁTICO!':'¡BUENA CARRERA!';
+
+    $('#pName').innerHTML=tops.map(p=>`
+        <span style="color:${p.c}">${esc(p.name)}</span>
+    `).join(' & ');
+
+    $('#pStars').textContent='⭐'.repeat(Math.max(1,Math.ceil(rk[0].stars/3)));
+
+    $('#pPlace').textContent=S.solo?
+        (win?'🥇 ¡Cruzaste la meta en 1.er lugar!':'🥈 El rival ganó esta vez. ¡Revancha!'):
+        (tops.length>1?'🤝 ¡Hubo empate en la cima!':'🏁 ¡Ganó la carrera!');
+
+    $('#pRank').innerHTML=rk.map((p,i)=>`
+        <div class="row">
+            ${['🥇','🥈','🥉'][i]}
+            <span style="color:${p.c}">${esc(p.name)}</span>
+            · ⭐ ${p.stars}/15 · ${MODELS[p.m].n}
+        </div>
+    `).join('');
+
+    $('#medal').innerHTML=`
+        <svg viewBox="0 0 200 240">
+            <path d="M60 0H100L120 70H80Z" fill="#ff7b00"/>
+            <path d="M140 0H100L80 70H120Z" fill="#00c8ff"/>
+            <circle cx="100" cy="150" r="78" fill="#b8860b"/>
+            <circle cx="100" cy="150" r="70" fill="#ffd400"/>
+            <circle cx="100" cy="150" r="56" fill="none" stroke="#b8860b" stroke-width="4" stroke-dasharray="6 5"/>
+            <text x="100" y="140" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="18" fill="#7a4a00">CAMPEÓN</text>
+            <text x="100" y="164" text-anchor="middle" font-family="Orbitron" font-weight="900" font-size="14" fill="#7a4a00">MATEMÁTICO</text>
+            <text x="100" y="196" text-anchor="middle" font-size="30">🏆</text>
+        </svg>
+    `;
+
+    confetti();
 }
+
+/* ---------- CONFETI ---------- */
+
 let confOn=false;
+
 function confetti(){
-  const cv=$('#conf'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;confOn=true;
-  const P=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,s:rnd(6,12),v:rnd(2,6),w:Math.random()*6-3,c:['#00f2fe','#ff7b00','#ffd400','#ff2d55','#3df56b','#fff'][rnd(0,5)],r:Math.random()*6}));
-  (function f(){if(!confOn)return;x.clearRect(0,0,cv.width,cv.height);
-    P.forEach(p=>{p.y+=p.v;p.x+=p.w;p.r+=.1;if(p.y>cv.height){p.y=-10;p.x=Math.random()*cv.width}
-      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
-    requestAnimationFrame(f)})();
+    const cv=$('#conf'),
+          x=cv.getContext('2d');
+
+    cv.width=innerWidth;
+    cv.height=innerHeight;
+    confOn=true;
+
+    const P=Array.from({length:160},()=>({
+        x:Math.random()*cv.width,
+        y:-Math.random()*cv.height,
+        s:rnd(6,12),
+        v:rnd(2,6),
+        w:Math.random()*6-3,
+        c:['#00f2fe','#ff7b00','#ffd400','#ff2d55','#3df56b','#fff'][rnd(0,5)],
+        r:Math.random()*6
+    }));
+
+    (function f(){
+        if(!confOn)return;
+
+        x.clearRect(0,0,cv.width,cv.height);
+
+        P.forEach(p=>{
+            p.y+=p.v;
+            p.x+=p.w;
+            p.r+=.1;
+
+            if(p.y>cv.height){
+                p.y=-10;
+                p.x=Math.random()*cv.width
+            }
+
+            x.save();
+            x.translate(p.x,p.y);
+            x.rotate(p.r);
+            x.fillStyle=p.c;
+            x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+            x.restore()
+        });
+
+        requestAnimationFrame(f)
+    })();
 }
+
 $('#again').onclick=()=>startGame();
 $('#menu').onclick=toStart;
+
 </script>
 </body>
 </html>
